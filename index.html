@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Nipun Rikapu — B.Tech CSE (AI/ML) student at SNIST building real-world AI tools. StockSage, MedicineReminder, LinkedIn AI Agent and more."/>
+<meta name="author" content="Nipun Rikapu"/>
+<title>Nipun Rikapu — AI/ML Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b12;
+  --bg2:#0d1117;
+  --bg3:#111827;
+  --card:#0f1623;
+  --border:#1e2d45;
+  --border2:#243752;
+  --text:#e8edf5;
+  --muted:#7a8fa8;
+  --accent:#4f9cf9;
+  --accent2:#38bdf8;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --pink:#f472b6;
+  --purple:#a78bfa;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(8,11,18,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--text);letter-spacing:-.02em;
+}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:.9rem;font-weight:400;
+  text-decoration:none;letter-spacing:.02em;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  background:var(--accent);color:#050810;
+  padding:.4rem 1rem;border-radius:6px;
+  font-size:.85rem;font-weight:600;
+  text-decoration:none;transition:opacity .2s;
+}
+.nav-cta:hover{opacity:.85}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:6rem 2rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgba(79,156,249,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(167,139,250,.05) 0%, transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:60px 60px;
+  opacity:.3;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-inner{
+  max-width:900px;margin:0 auto;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(79,156,249,.08);
+  border:1px solid rgba(79,156,249,.2);
+  border-radius:100px;padding:.35rem .9rem;
+  font-size:.8rem;color:var(--accent2);
+  margin-bottom:1.5rem;letter-spacing:.04em;
+  animation:fadeUp .6s ease both;
+}
+.badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 6px var(--green);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  font-weight:800;line-height:1.05;
+  letter-spacing:-.04em;
+  margin-bottom:1rem;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero h1 .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--accent) 0%,var(--purple) 50%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:1.1rem;color:var(--muted);
+  max-width:540px;margin-bottom:2rem;
+  font-weight:300;line-height:1.8;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp .6s .3s ease both;
+}
+.btn-primary{
+  background:var(--accent);color:#050810;
+  padding:.7rem 1.5rem;border-radius:8px;
+  font-weight:600;font-size:.95rem;
+  text-decoration:none;transition:all .2s;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-secondary{
+  background:transparent;color:var(--text);
+  padding:.7rem 1.5rem;border-radius:8px;
+  border:1px solid var(--border2);
+  font-weight:500;font-size:.95rem;
+  text-decoration:none;transition:all .2s;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:3.5rem;
+  animation:fadeUp .6s .4s ease both;
+}
+.stat-item{}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:1.8rem;font-weight:700;
+  color:var(--text);letter-spacing:-.03em;
+}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:.8rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.section-inner{max-width:900px;margin:0 auto}
+.section-tag{
+  font-size:.75rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:.5rem;display:block;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:700;letter-spacing:-.03em;
+  line-height:1.1;margin-bottom:1rem;
+}
+.section-desc{color:var(--muted);max-width:500px;font-weight:300;line-height:1.8}
+
+/* ABOUT */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:start;margin-top:3rem;
+}
+.about-text p{color:var(--muted);margin-bottom:1rem;font-weight:300;line-height:1.9}
+.about-text p strong{color:var(--text);font-weight:500}
+.about-cards{display:flex;flex-direction:column;gap:1rem}
+.about-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem 1.5rem;
+  transition:border-color .2s;
+}
+.about-card:hover{border-color:var(--border2)}
+.about-card-icon{font-size:1.4rem;margin-bottom:.5rem}
+.about-card h4{font-size:.95rem;font-weight:600;margin-bottom:.25rem;color:var(--text)}
+.about-card p{font-size:.85rem;color:var(--muted);font-weight:300}
+
+/* PROJECTS */
+.projects-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.5rem;margin-top:3rem;
+}
+.project-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;padding:1.75rem;
+  transition:all .25s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;
+  inset:0;border-radius:16px;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(79,156,249,.04) 0%, transparent 60%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.project-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.project-card:hover::before{opacity:1}
+.project-tag{
+  display:inline-block;
+  font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:.25rem .65rem;border-radius:100px;
+  margin-bottom:1rem;
+}
+.tag-blue{background:rgba(79,156,249,.12);color:var(--accent)}
+.tag-green{background:rgba(52,211,153,.12);color:var(--green)}
+.tag-amber{background:rgba(251,191,36,.12);color:var(--amber)}
+.tag-purple{background:rgba(167,139,250,.12);color:var(--purple)}
+.project-card h3{
+  font-family:'Syne',sans-serif;
+  font-size:1.2rem;font-weight:700;
+  letter-spacing:-.02em;margin-bottom:.6rem;
+}
+.project-card .desc{
+  font-size:.9rem;color:var(--muted);
+  line-height:1.7;font-weight:300;margin-bottom:1.25rem;
+}
+.project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+.stack-pill{
+  font-size:.72rem;color:var(--muted);
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:4px;padding:.15rem .5rem;
+}
+.project-links{display:flex;gap:.75rem}
+.proj-link{
+  font-size:.82rem;font-weight:500;
+  color:var(--accent);text-decoration:none;
+  display:inline-flex;align-items:center;gap:.3rem;
+  transition:color .2s;
+}
+.proj-link:hover{color:var(--accent2)}
+.proj-link svg{width:14px;height:14px}
+.project-highlight{
+  font-size:.8rem;color:var(--green);
+  background:rgba(52,211,153,.08);
+  border:1px solid rgba(52,211,153,.15);
+  border-radius:6px;padding:.4rem .75rem;
+  margin-bottom:1rem;
+  display:inline-block;
+}
+
+/* SKILLS */
+.skills-section{background:var(--bg2)}
+.skills-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.skill-group{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1.5rem;
+}
+.skill-group h4{
+  font-size:.8rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.25rem;
+}
+.skill-item{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:.9rem;
+}
+.skill-item:last-child{margin-bottom:0}
+.skill-name{font-size:.9rem;color:var(--text);font-weight:400}
+.skill-bar-wrap{width:80px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.skill-bar{height:100%;border-radius:2px;background:var(--accent);transition:width 1s ease}
+
+/* CONTACT */
+.contact-inner{
+  max-width:600px;margin:0 auto;text-align:center;
+}
+.contact-inner .section-title{margin-bottom:.75rem}
+.contact-inner .section-desc{margin:0 auto 2.5rem;text-align:center}
+.contact-links{
+  display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;
+}
+.contact-link{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.75rem 1.25rem;
+  color:var(--text);font-size:.9rem;font-weight:500;
+  text-decoration:none;transition:all .2s;
+}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.contact-link svg{width:18px;height:18px;flex-shrink:0}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:2rem;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:.82rem;
+}
+footer span{color:var(--accent)}
+
+/* DIVIDER */
+.divider{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:0;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{
+    display:flex;flex-direction:column;gap:1.25rem;
+    position:fixed;top:60px;left:0;right:0;bottom:0;
+    background:var(--bg);padding:2rem;
+    border-top:1px solid var(--border);z-index:99;
+  }
+  .nav-links.open .nav-cta{display:inline-flex;width:fit-content}
+  .nav-links a{font-size:1.1rem}
+  .hero{padding:5rem 1.25rem 3rem}
+  .hero-stats{gap:1.5rem;flex-wrap:wrap}
+  .about-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  section{padding:3.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">NR<span>.</span></span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <a href="mailto:nipunrikapu@gmail.com" class="nav-cta">Hire Me</a>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Open to AI/ML Internships · 2025
+    </div>
+    <h1>
+      Nipun Rikapu
+      <span class="line2">Builder. Not just<br>a learner.</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>B.Tech CSE (AI/ML) @ SNIST, Hyderabad.</strong> I don't just study AI — I ship real tools for real people. From stock signal bots to devotional card generators, every project solves a genuine problem.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        View Projects
+      </a>
+      <a href="https://github.com/rikkunipun" target="_blank" class="btn-secondary">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">AI Projects Shipped</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7.8<span></span></div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3<span>rd</span></div>
+        <div class="stat-label">Year at SNIST</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <span class="section-tag reveal">About Me</span>
+    <h2 class="section-title reveal">The Builder-Philosopher</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a <strong>3rd-year B.Tech CSE (AI/ML)</strong> student at Sreenidhi Institute of Science and Technology, Hyderabad. But more than a student — I'm a solo builder obsessed with making AI useful for real people.</p>
+        <p>My best projects don't start with a hackathon prompt. They start at the dinner table — my dad asking about his NSE portfolio, or needing medicine reminders that actually work. <strong>I build for humans first.</strong></p>
+        <p>I operate at the intersection of <strong>AI engineering, agentic systems, and build-in-public content</strong>. I document everything on LinkedIn under #BuildInPublic so others can learn from my process — mistakes included.</p>
+        <p>Currently building towards a career in <strong>AI/ML Engineering</strong> and Agentic AI consulting. Seeking internships where I can ship things that matter.</p>
+      </div>
+      <div class="about-cards reveal">
+        <div class="about-card">
+          <div class="about-card-icon">🎓</div>
+          <h4>Education</h4>
+          <p>B.Tech CSE (AI/ML) · SNIST Hyderabad · 2023–2027 · CGPA 7.8</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔧</div>
+          <h4>Stack</h4>
+          <p>Python, Claude API, LangChain, FastAPI, React Native, Oracle Cloud</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">📍</div>
+          <h4>Location</h4>
+          <p>Hyderabad, India · Open to Remote Internships</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">✍️</div>
+          <h4>Content</h4>
+          <p>#BuildInPublic on LinkedIn · Documenting the agentic AI era from a student's POV</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <span class="section-tag reveal">Projects</span>
+    <h2 class="section-title reveal">Things I've Actually Shipped</h2>
+    <p class="section-desc reveal">Not toy projects. Real tools solving real problems — deployed, used, and iterated on.</p>
+
+    <div class="projects-grid">
+
+      <!-- StockSage -->
+      <div class="project-card reveal">
+        <span class="project-tag tag-blue">AI · Finance</span>
+        <div class="project-highlight">🚀 Deployed on Oracle Cloud VM</div>
+        <h3>StockSage v3</h3>
+        <p class="desc">AI-powered stock signal bot for my father's NSE portfolio. Delivers an 8:30 AM morning briefing with technicals, news sentiment, and Claude-powered analysis — straight to Telegram.</p>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">Claude Sonnet</span>
+          <span class="stack-pill">Angel One API</span>
+          <span class="stack-pill">yfinance</span>
+          <span class="stack-pill">NewsAPI</span>
+          <span class="stack-pill">Telegram Bot</span>
+          <span class="stack-pill">Oracle Cloud</span>
+          <span class="stack-pill">cron</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/rikkunipun" target="_blank" class="proj-link">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- LinkedIn AI Agent -->
+      <div class="project-card reveal">
+        <span class="project-tag tag-purple">AI · Content</span>
+        <div class="project-highlight">📊 ~$1–2/month to run</div>
+        <h3>LinkedIn AI Content Agent v2</h3>
+        <p class="desc">Semantic content pipeline that clusters AI trends, maintains style memory, and generates non-repetitive LinkedIn posts — with a feedback loop via Google Forms.</p>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">sentence-transformers</span>
+          <span class="stack-pill">ChromaDB</span>
+          <span class="stack-pill">Claude API</span>
+          <span class="stack-pill">Google Forms</span>
+          <span class="stack-pill">Async</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/rikkunipun" target="_blank" class="proj-link">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- MedicineReminder -->
+      <div class="project-card reveal">
+        <span class="project-tag tag-green">Mobile · Android</span>
+        <div class="project-highlight">📱 APK shipped to real device</div>
+        <h3>MedicineReminder</h3>
+        <p class="desc">Full-screen alarm Android app with Kotlin native scheduling, TTS announcements, and AsyncStorage persistence. Built for family — installed and used on a Samsung phone.</p>
+        <div class="project-stack">
+          <span class="stack-pill">React Native</span>
+          <span class="stack-pill">Kotlin</span>
+          <span class="stack-pill">Android AlarmManager</span>
+          <span class="stack-pill">TTS</span>
+          <span class="stack-pill">AsyncStorage</span>
+          <span class="stack-pill">ADB</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/rikkunipun" target="_blank" class="proj-link">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- AI Calorie Counter -->
+      <div class="project-card reveal">
+        <span class="project-tag tag-amber">AI · Vision</span>
+        <div class="project-highlight">🤖 Multimodal AI pipeline</div>
+        <h3>AI Calorie Counter</h3>
+        <p class="desc">Vision-based food logging app using multimodal AI to identify food items from photos and estimate nutritional info — making calorie tracking effortless.</p>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">Multimodal LLM</span>
+          <span class="stack-pill">Computer Vision</span>
+          <span class="stack-pill">FastAPI</span>
+          <span class="stack-pill">Nutrition APIs</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/rikkunipun" target="_blank" class="proj-link">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-inner">
+    <span class="section-tag reveal">Skills</span>
+    <h2 class="section-title reveal">Technical Stack</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group reveal">
+        <h4>AI / ML</h4>
+        <div class="skill-item"><span class="skill-name">LLM APIs (Claude, OpenAI)</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="92"></div></div></div>
+        <div class="skill-item"><span class="skill-name">RAG / Vector DBs</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="78"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Agentic Systems</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="82"></div></div></div>
+        <div class="skill-item"><span class="skill-name">ML (sklearn, PyTorch)</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="70"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Computer Vision</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="65"></div></div></div>
+      </div>
+
+      <div class="skill-group reveal">
+        <h4>Engineering</h4>
+        <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div></div>
+        <div class="skill-item"><span class="skill-name">FastAPI / Backend</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="75"></div></div></div>
+        <div class="skill-item"><span class="skill-name">React Native</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="70"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Linux / Oracle Cloud</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="72"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Git / GitHub</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div></div>
+      </div>
+
+      <div class="skill-group reveal">
+        <h4>Tools & Concepts</h4>
+        <div class="skill-item"><span class="skill-name">Prompt Engineering</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div></div>
+        <div class="skill-item"><span class="skill-name">API Integration</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Telegram Bots</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="82"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Cron / Scheduling</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="78"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Technical Writing</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <span class="section-tag reveal" style="display:block;text-align:center">Get In Touch</span>
+      <h2 class="section-title reveal">Let's Build Something</h2>
+      <p class="section-desc reveal">Looking for an AI/ML intern who ships real things? I'm actively seeking internship opportunities. Let's talk.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:nipunrikapu@gmail.com" class="contact-link">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          Email Me
+        </a>
+        <a href="https://linkedin.com/in/nipunrikapu" target="_blank" class="contact-link">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/rikkunipun" target="_blank" class="contact-link">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by <span>Nipun Rikapu</span> · 2025 · Hyderabad, India</p>
+</footer>
+
+<script>
+// Hamburger
+const ham=document.getElementById('hamburger');
+const nav=document.getElementById('navLinks');
+ham.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Skill bars animate on reveal
+const barObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar').forEach(b=>{
+        b.style.width=b.dataset.w+'%';
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.skill-group').forEach(g=>barObs.observe(g));
+
+// Mouse glow on project cards
+document.querySelectorAll('.project-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width*100).toFixed(1);
+    const y=((e.clientY-r.top)/r.height*100).toFixed(1);
+    card.style.setProperty('--mx',x+'%');
+    card.style.setProperty('--my',y+'%');
+  });
+});
+</script>
+</body>
+</html>
